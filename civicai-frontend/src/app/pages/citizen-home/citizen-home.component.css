@@ -1,0 +1,77 @@
+.citizen-home-container {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+.welcome-header {
+  margin-bottom: 2rem;
+}
+
+.welcome-header h1 {
+  font-size: 2.4rem;
+}
+
+.welcome-header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.voice-banner {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: white;
+  border-radius: var(--radius-xl);
+  padding: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 12px 30px rgba(124, 58, 237, 0.25);
+  flex-wrap: wrap;
+}
+
+.voice-banner-content h2 {
+  color: white;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.voice-banner-content p {
+  color: #e0e7ff;
+  font-size: 1.05rem;
+}
+
+.action-grid {
+  gap: 1.75rem;
+}
+
+.action-card h2 {
+  font-size: 1.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.action-card p {
+  color: var(--text-muted);
+}
+
+.primary-card .action-card-icon { background: #eff6ff; color: #2563eb; }
+.accent-card .action-card-icon { background: #d1fae5; color: #059669; }
+.info-card .action-card-icon { background: #f3e8ff; color: #7c3aed; cursor: pointer; }
+.help-card .action-card-icon { background: #fef3c7; color: #d97706; }
+
+.citizen-summary { margin: 1.2rem 0; gap: 1rem; }
+.summary-card { padding: 1rem; display: flex; flex-direction: column; gap: .25rem; text-align: center; }
+.summary-card strong { font-size: 1.8rem; color: var(--primary); }
+.summary-card span { color: var(--text-muted); }
+.citizen-notifications { margin: 1.5rem 0; padding: 1.25rem; }
+.notifications-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.notifications-heading p, .notification-row p { margin: .25rem 0; color: var(--text-muted); }
+.notification-row { display: flex; justify-content: space-between; gap: 1rem; padding: .9rem; border-top: 1px solid var(--border-color); cursor: pointer; }
+.notification-row.unread { background: #eff6ff; }
+.notification-row small, .empty-notifications { color: var(--text-muted); }
+@media (max-width: 640px) { .notification-row { flex-direction: column; } .notifications-heading { align-items: flex-start; flex-direction: column; } }
+
+.citizen-profile { padding: 1.25rem; margin: 1.25rem 0; }
+.profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: .8rem; }
+.profile-grid div { display: flex; flex-direction: column; gap: .25rem; }
+.profile-grid small { color: var(--text-muted); }

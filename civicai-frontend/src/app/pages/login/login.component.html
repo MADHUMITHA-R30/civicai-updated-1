@@ -1,0 +1,50 @@
+<div class="container login-container">
+  <div class="glass-card login-card">
+    <div class="login-header">
+      <div class="login-logo">🏛️</div>
+      <h2>{{ mode === 'citizen' ? 'Citizen Login' : 'Administrator Login' }}</h2>
+      <p>{{ mode === 'citizen' ? 'Access your personal CivicAI dashboard' : 'Secure access for department and system administrators' }}</p>
+    </div>
+
+    <div class="mode-switch" role="group" aria-label="Login type">
+      <button type="button" [class.active]="mode === 'citizen'" (click)="mode = 'citizen'; errorMessage = ''">Citizen</button>
+      <button type="button" [class.active]="mode === 'admin'" (click)="mode = 'admin'; errorMessage = ''">Administrator</button>
+    </div>
+
+    <div *ngIf="errorMessage" class="error-banner" role="alert">⚠️ {{ errorMessage }}</div>
+
+    <form (ngSubmit)="login()">
+      <ng-container *ngIf="mode === 'citizen'; else adminFields">
+        <div class="form-group">
+          <label for="citizenName">Full Name</label>
+          <input id="citizenName" type="text" [(ngModel)]="name" name="name" class="form-control" placeholder="Enter your registered full name" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="citizenMobile">Registered Mobile Number</label>
+          <input id="citizenMobile" type="tel" [(ngModel)]="mobile" name="mobile" class="form-control" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel" maxlength="10" required />
+        </div>
+        <p class="login-note">This simplified academic demo uses name and mobile number without OTP. It does not verify identity.</p>
+        <button type="submit" class="btn btn-primary btn-lg w-100" [disabled]="isLoading || !name.trim() || !mobile.trim()">
+          {{ isLoading ? 'Signing in...' : 'CONTINUE TO MY DASHBOARD' }}
+        </button>
+      </ng-container>
+      <ng-template #adminFields>
+        <div class="form-group">
+          <label for="adminIdentifier">Admin Email or Mobile</label>
+          <input id="adminIdentifier" type="text" [(ngModel)]="identifier" name="identifier" class="form-control" placeholder="Administrator email" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input id="adminPassword" type="password" [(ngModel)]="password" name="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-100" [disabled]="isLoading || !identifier.trim() || !password">
+          {{ isLoading ? 'Verifying credentials...' : 'ADMIN SIGN IN' }}
+        </button>
+      </ng-template>
+    </form>
+
+    <div class="register-prompt" *ngIf="mode === 'citizen'">
+      New to CivicAI? <a routerLink="/register">Create a citizen account</a>
+    </div>
+  </div>
+</div>

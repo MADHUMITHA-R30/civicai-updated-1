@@ -1,0 +1,101 @@
+<div class="container sa-container">
+  <div class="page-header">
+    <span class="sa-badge">SYSTEM SUPER ADMIN CONSOLE</span>
+    <h1>⚙️ Municipal Platform Administration</h1>
+    <p>Manage municipal departments, officials, citizen reliability risk scores, and unblock accounts.</p>
+  </div>
+
+  <div class="glass-card mb-4">
+    <h3>🔑 Change Administrator Password</h3>
+    <p>Change the initial password immediately after receiving your administrator account.</p>
+    <div *ngIf="passwordMessage" class="success-banner">{{ passwordMessage }}</div>
+    <div *ngIf="passwordError" class="error-banner">{{ passwordError }}</div>
+    <form class="admin-create-form" (ngSubmit)="changePassword()">
+      <input class="form-control" name="currentPassword" type="password" [(ngModel)]="currentPassword" placeholder="Current password" required />
+      <input class="form-control" name="newPassword" type="password" [(ngModel)]="newPassword" placeholder="New password (12+ characters)" minlength="12" required />
+      <button class="btn btn-primary" type="submit" [disabled]="!currentPassword || newPassword.length < 12">Change Password</button>
+    </form>
+  </div>
+
+  <!-- Departments Management -->
+  <div class="glass-card mb-4">
+    <h3>🏢 Municipal Departments ({{ departments.length }})</h3>
+    <div class="grid-3 dept-grid">
+      <div *ngFor="let d of departments" class="dept-card">
+        <div class="dept-code">{{ d.code }}</div>
+        <h4>{{ d.name }}</h4>
+        <p>{{ d.description }}</p>
+        <span class="badge badge-verified">ACTIVE</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-card mb-4">
+    <h3>🛡️ Department Administrator Management</h3>
+    <p>Create secure department accounts. Public registration cannot create administrator roles.</p>
+    <div *ngIf="adminMessage" class="success-banner">{{ adminMessage }}</div>
+    <div *ngIf="adminError" class="error-banner">{{ adminError }}</div>
+    <form class="admin-create-form" (ngSubmit)="createAdministrator()">
+      <input class="form-control" name="adminName" [(ngModel)]="adminForm.name" placeholder="Administrator full name" required />
+      <input class="form-control" name="adminEmail" type="email" [(ngModel)]="adminForm.email" placeholder="Official email" required />
+      <input class="form-control" name="adminMobile" [(ngModel)]="adminForm.mobile" placeholder="Mobile (optional)" />
+      <select class="form-control" name="departmentId" [(ngModel)]="adminForm.departmentId" required>
+        <option [ngValue]="0" disabled>Select department</option>
+        <option *ngFor="let d of departments" [ngValue]="d.id">{{ d.name }}</option>
+      </select>
+      <input class="form-control" name="adminPassword" type="password" [(ngModel)]="adminForm.password" placeholder="Temporary password (12+ chars)" minlength="12" required />
+      <button class="btn btn-primary" type="submit" [disabled]="!adminForm.name || !adminForm.email || !adminForm.password || adminForm.departmentId <= 0">Create Department Admin</button>
+    </form>
+    <div class="table-responsive" *ngIf="administrators.length">
+      <table class="data-table mt-3">
+        <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Status</th></tr></thead>
+        <tbody><tr *ngFor="let a of administrators"><td>{{ a.name }}</td><td>{{ a.email }}</td><td>{{ a.departmentName }}</td><td>{{ a.accountStatus }}</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Citizen User Management & Block / Unblock -->
+  <div class="glass-card">
+    <h3>👥 Citizen Reliability & Account Control</h3>
+    <table class="data-table mt-3">
+      <thead>
+        <tr>
+          <th>Citizen ID & Name</th>
+          <th>Mobile Phone</th>
+          <th>Submitted Reports</th>
+          <th>Verified / False</th>
+          <th>Risk Score Level</th>
+          <th>Account Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of citizens">
+          <td><strong>{{ c.name }}</strong> (ID #{{ c.id }})</td>
+          <td>{{ c.mobile }}</td>
+          <td>{{ c.total }} Reports</td>
+          <td>
+            <span class="text-success">{{ c.verified }} Verified</span> /
+            <span class="text-danger">{{ c.falseCount }} False</span>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="'badge-' + c.risk.toLowerCase()">{{ c.risk }}</span>
+          </td>
+          <td>
+            <span class="badge" [class.badge-verified]="c.status === 'ACTIVE'" [class.badge-disputed]="c.status === 'BLOCKED'">
+              {{ c.status }}
+            </span>
+          </td>
+          <td>
+            <button *ngIf="c.status === 'BLOCKED'" (click)="unblockUser(c)" class="btn btn-accent btn-sm">
+              🔓 UNBLOCK CITIZEN
+            </button>
+            <button *ngIf="c.status === 'ACTIVE'" (click)="blockUser(c)" class="btn btn-danger btn-sm">
+              🚫 BLOCK
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

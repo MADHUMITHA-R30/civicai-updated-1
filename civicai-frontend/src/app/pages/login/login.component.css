@@ -1,0 +1,100 @@
+.login-container {
+  max-width: 520px;
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.login-card {
+  padding: 2.5rem;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-logo {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.login-header h2 {
+  font-size: 1.8rem;
+}
+
+.login-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.error-banner {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.w-100 { width: 100%; }
+
+.register-prompt {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.register-prompt a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.demo-logins-box {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border-color);
+}
+
+.demo-logins-box h4 {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.85rem;
+  text-align: center;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.demo-btn {
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: #f8fafc;
+  transition: background 0.2s;
+}
+
+.demo-btn:hover { background: #e2e8f0; }
+
+.citizen-demo { color: #2563eb; }
+.elec-demo { color: #d97706; }
+.roads-demo { color: #475569; }
+.water-demo { color: #0284c7; }
+.san-demo { color: #059669; }
+.super-demo { color: #7c3aed; }
+
+.mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: .3rem; border-radius: 12px; background: #eef2f7; margin: 0 0 1.5rem; }
+.mode-switch button { border: 0; border-radius: 9px; padding: .75rem; font-weight: 700; color: #475569; background: transparent; cursor: pointer; }
+.mode-switch button.active { color: #1d4ed8; background: white; box-shadow: 0 1px 5px #0f172a18; }
+.login-note { color: var(--text-muted); font-size: .82rem; line-height: 1.5; margin: .25rem 0 1rem; }

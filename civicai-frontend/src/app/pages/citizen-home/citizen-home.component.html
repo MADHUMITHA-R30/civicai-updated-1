@@ -1,0 +1,77 @@
+<div class="container citizen-home-container">
+  <div class="welcome-header">
+    <h1>Welcome, {{ auth.currentUser()?.name || 'Citizen' }}! 👋</h1>
+    <p>How can we help resolve your neighborhood problem today?</p>
+  </div>
+
+  <div class="grid-3 citizen-summary">
+    <div class="glass-card summary-card"><strong>{{ complaints.length }}</strong><span>Total Reports</span></div>
+    <div class="glass-card summary-card"><strong>{{ pendingCount }}</strong><span>Open / Pending</span></div>
+    <div class="glass-card summary-card"><strong>{{ resolvedCount }}</strong><span>Resolved</span></div>
+  </div>
+
+  <!-- Primary Voice Banner -->
+  <div class="voice-banner">
+    <div class="voice-banner-content">
+      <h2>🎙️ Voice Complaint Assistant</h2>
+      <p>Having trouble typing or reading? Press the button and speak your problem naturally!</p>
+    </div>
+    <button (click)="showVoiceModal = true" class="btn btn-voice btn-lg">
+      🎙️ REPORT USING VOICE
+    </button>
+  </div>
+
+  <!-- Large Action Grid for High Accessibility -->
+  <div class="grid-2 action-grid">
+    <a routerLink="/report" class="action-card primary-card">
+      <div class="action-card-icon">📝</div>
+      <h2>REPORT A PROBLEM</h2>
+      <p>Submit text complaint, photo proof, address & location</p>
+    </a>
+
+    <a routerLink="/my-reports" class="action-card accent-card">
+      <div class="action-card-icon">📋</div>
+      <h2>MY REPORTS & TRACKING</h2>
+      <p>View complaint status timeline, before/after evidence & verification</p>
+    </a>
+
+    <div class="action-card info-card" (click)="showVoiceModal = true">
+      <div class="action-card-icon">🎙️</div>
+      <h2>VOICE REPORT</h2>
+      <p>Quick 1-tap microphone voice recording</p>
+    </div>
+
+    <a routerLink="/landing" class="action-card help-card">
+      <div class="action-card-icon">❓</div>
+      <h2>HELP & INFORMATION</h2>
+      <p>Learn how CivicAI routes issues to municipal departments</p>
+    </a>
+  </div>
+
+  <section class="glass-card citizen-profile">
+    <h2>👤 My Profile</h2>
+    <div class="profile-grid">
+      <div><small>Full name</small><strong>{{ auth.currentUser()?.name }}</strong></div>
+      <div><small>Registered mobile</small><strong>{{ auth.currentUser()?.mobile }}</strong></div>
+      <div><small>Residential address</small><strong>{{ auth.currentUser()?.residentialAddress || 'Address not available in this account' }}</strong></div>
+    </div>
+  </section>
+
+  <section class="glass-card citizen-notifications">
+    <div class="notifications-heading">
+      <div><h2>🔔 Notifications</h2><p>{{ unreadCount }} unread update(s)</p></div>
+      <button *ngIf="unreadCount" class="btn btn-outline btn-sm" (click)="markAllNotificationsRead()">Mark all as read</button>
+    </div>
+    <div *ngIf="!notifications.length" class="empty-notifications">No notifications yet. Updates about your complaints will appear here.</div>
+    <article *ngFor="let item of notifications | slice:0:5" class="notification-row" [class.unread]="!item.readStatus" (click)="markNotificationRead(item)">
+      <div><strong>{{ item.title }}</strong><p>{{ item.message }}</p><small>{{ item.createdAt | date:'medium' }}</small></div>
+      <a *ngIf="item.complaintId" [routerLink]="['/complaint', item.complaintId]" (click)="$event.stopPropagation()">View complaint</a>
+    </article>
+  </section>
+
+  <app-voice-report-modal
+    *ngIf="showVoiceModal"
+    (close)="showVoiceModal = false"
+    (complaintConfirmed)="onVoiceConfirmed($event)"
+  ></app-voice-report-modal>
+</div>

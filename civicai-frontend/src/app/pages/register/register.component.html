@@ -1,0 +1,29 @@
+<div class="container register-container">
+  <div class="glass-card register-card">
+    <div class="register-header">
+      <div class="register-logo">📝</div>
+      <h2>Citizen Registration</h2>
+      <p>Create an account to report and track local civic issues</p>
+    </div>
+    <div *ngIf="errorMessage" class="error-banner" role="alert">⚠️ {{ errorMessage }}</div>
+    <form (ngSubmit)="register()">
+      <div class="form-group">
+        <label for="fullName">Full Name *</label>
+        <input id="fullName" type="text" [(ngModel)]="name" name="name" class="form-control" placeholder="Enter your full name" autocomplete="name" required minlength="2" />
+      </div>
+      <div class="form-group">
+        <label for="mobile">Mobile Number *</label>
+        <input id="mobile" type="tel" [(ngModel)]="mobile" name="mobile" class="form-control" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel" maxlength="10" required />
+      </div>
+      <div class="form-group">
+        <label for="address">Residential Address *</label>
+        <textarea id="address" [(ngModel)]="residentialAddress" name="residentialAddress" class="form-control" placeholder="Door number, street, area, city" rows="3" required minlength="5"></textarea>
+      </div>
+      <p class="login-note">No OTP or password is required for this simplified academic demonstration. Name and mobile number are not strong identity verification.</p>
+      <button type="submit" class="btn btn-primary btn-lg w-100" [disabled]="isLoading || !name.trim() || !mobile.trim() || !residentialAddress.trim()">
+        {{ isLoading ? 'Creating account...' : 'CREATE CITIZEN ACCOUNT' }}
+      </button>
+    </form>
+    <div class="login-prompt">Already registered? <a routerLink="/login">Citizen Login</a></div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+.register-container {
+  max-width: 520px;
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.register-card {
+  padding: 2.5rem;
+}
+
+.register-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.register-logo {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.register-header h2 {
+  font-size: 1.8rem;
+}
+
+.register-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.error-banner {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.w-100 { width: 100%; }
+
+.login-prompt {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.login-prompt a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-note { color: var(--text-muted); font-size: .82rem; line-height: 1.5; margin: .25rem 0 1rem; }
+textarea.form-control { width: 100%; resize: vertical; }
